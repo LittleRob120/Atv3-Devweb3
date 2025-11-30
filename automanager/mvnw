@@ -1,0 +1,27 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Maven Wrapper Script
+#
+# Usage: mvnw [options] [goal]
+#
+# Options:
+#   -B, --batch-mode       Run in batch mode (no interactive prompts)
+#   -D, --define <property=value>  Define a system property
+#   -e, --errors           Produce execution error messages
+#   -h, --help             Display this help message
+#   -q, --quiet            Quiet output
+#   -X, --debug            Enable debug output
+#
+# ----------------------------------------------------------------------------
+
+# Maven home directory
+MAVEN_HOME="$(dirname "$0")/.mvn/wrapper"
+
+# Check if Maven is installed
+if [ ! -f "$MAVEN_HOME/maven-wrapper.jar" ]; then
+  echo "Maven Wrapper not found. Please run 'mvn -N io.takari:maven:wrapper' to generate it."
+  exit 1
+fi
+
+# Execute Maven with the provided arguments
+java -cp "$MAVEN_HOME/maven-wrapper.jar" org.apache.maven.wrapper.MavenWrapperMain "$@"
